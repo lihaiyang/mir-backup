@@ -1,0 +1,30 @@
+{
+  "id": "mir-backup",
+  "name": "Backup",
+  "version": "0.1.0",
+  "description": "MIR 配置与数据备份插件：按白名单/黑名单保守打包 ~/.mir 的记忆与任务/定时数据为 tar.gz（可选 AES-256-GCM 加密），支持一键恢复（先列清单再二次确认）与可选推送到私有 git 仓库，内置 backup_* MCP 工具。",
+  "author": "MIR Community",
+  "main": "main.js",
+  "mainMain": "main-main.js",
+  "engines": {
+    "mir": ">=0.3.33"
+  },
+  "mcpServers": {
+    "backup": {
+      "command": "node",
+      "args": [
+        "${pluginDir}/mcp-server.js"
+      ],
+      "env": {
+        "MIR_BACKUP_DATA_DIR": "${pluginDataDir}"
+      },
+      "enabled": true
+    }
+  },
+  "skills": [
+    "skills/backup"
+  ],
+  "rules": [
+    "rules/AGENTS.md"
+  ]
+}
